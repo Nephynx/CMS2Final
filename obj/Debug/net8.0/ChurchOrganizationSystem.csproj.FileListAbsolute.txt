@@ -36,3 +36,4 @@ D:\NEp\ChurchManagementSystem\obj\Debug\net8.0\refint\ChurchOrganizationSystem.d
 D:\NEp\ChurchManagementSystem\obj\Debug\net8.0\ChurchOrganizationSystem.pdb
 D:\NEp\ChurchManagementSystem\obj\Debug\net8.0\ChurchOrganizationSystem.genruntimeconfig.cache
 D:\NEp\ChurchManagementSystem\obj\Debug\net8.0\ref\ChurchOrganizationSystem.dll
+D:\NEp\ChurchManagementSystem\obj\Debug\net8.0\ChurchOrganizationSystem.sourcelink.json
