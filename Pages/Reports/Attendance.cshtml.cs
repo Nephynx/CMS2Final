@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using MySqlConnector;
+using Npgsql;
 
 namespace ChurchOrganizationSystem.Pages.Reports;
 
@@ -71,14 +71,14 @@ public class AttendanceReportModel : PageModel
             return;
         }
 
-        await using var connection = new MySqlConnection(ConnectionString);
+        await using var connection = new NpgsqlConnection(ConnectionString);
         await connection.OpenAsync();
         await LoadOptionsAsync(connection);
 
         const string sql = """
             SELECT a.title, a.start_datetime, m.membership_number,
                    CONCAT_WS(' ', m.first_name, m.middle_name, m.last_name) AS member_name,
-                   COALESCE(GROUP_CONCAT(DISTINCT g.group_name ORDER BY g.group_name SEPARATOR ', '), '') AS assigned_groups,
+                   COALESCE(STRING_AGG(DISTINCT g.group_name, ', ' ORDER BY g.group_name), '') AS assigned_groups,
                    aa.attendance_status
             FROM activity_attendance aa
             INNER JOIN church_activities a ON a.activity_id = aa.activity_id
@@ -94,15 +94,15 @@ public class AttendanceReportModel : PageModel
                     SELECT 1 FROM member_groups filter_group
                     WHERE filter_group.member_id = m.member_id
                       AND filter_group.group_id = @groupId))
-              AND (@fromDate IS NULL OR DATE(a.start_datetime) >= @fromDate)
-              AND (@toDate IS NULL OR DATE(a.start_datetime) <= @toDate)
+              AND (@fromDate IS NULL OR a.start_datetime::date >= @fromDate)
+              AND (@toDate IS NULL OR a.start_datetime::date <= @toDate)
             GROUP BY a.activity_id, a.title, a.start_datetime, m.member_id,
                      m.membership_number, m.first_name, m.middle_name, m.last_name,
                      aa.attendance_status
             ORDER BY a.start_datetime DESC, m.last_name, m.first_name;
             """;
 
-        await using (var command = new MySqlCommand(sql, connection))
+        await using (var command = new NpgsqlCommand(sql, connection))
         {
             AddFilters(command);
             await using var reader = await command.ExecuteReaderAsync();
@@ -121,11 +121,11 @@ public class AttendanceReportModel : PageModel
         }
 
         const string monthlySql = """
-            SELECT CAST(DATE_FORMAT(a.start_datetime, '%Y-%m-01') AS DATE) AS month_start,
-                   SUM(aa.attendance_status = 'Present') AS present_count,
-                   SUM(aa.attendance_status = 'Absent') AS absent_count,
-                   SUM(aa.attendance_status = 'Late') AS late_count,
-                   SUM(aa.attendance_status = 'Excused') AS excused_count
+            SELECT DATE_TRUNC('month', a.start_datetime)::date AS month_start,
+                   COUNT(*) FILTER (WHERE aa.attendance_status = 'Present') AS present_count,
+                   COUNT(*) FILTER (WHERE aa.attendance_status = 'Absent') AS absent_count,
+                   COUNT(*) FILTER (WHERE aa.attendance_status = 'Late') AS late_count,
+                   COUNT(*) FILTER (WHERE aa.attendance_status = 'Excused') AS excused_count
             FROM activity_attendance aa
             INNER JOIN church_activities a ON a.activity_id = aa.activity_id
             INNER JOIN members m ON m.member_id = aa.member_id
@@ -138,13 +138,13 @@ public class AttendanceReportModel : PageModel
                     SELECT 1 FROM member_groups filter_group
                     WHERE filter_group.member_id = m.member_id
                       AND filter_group.group_id = @groupId))
-              AND (@fromDate IS NULL OR DATE(a.start_datetime) >= @fromDate)
-              AND (@toDate IS NULL OR DATE(a.start_datetime) <= @toDate)
+              AND (@fromDate IS NULL OR a.start_datetime::date >= @fromDate)
+              AND (@toDate IS NULL OR a.start_datetime::date <= @toDate)
             GROUP BY month_start
             ORDER BY month_start DESC
             LIMIT 12;
             """;
-        await using (var command = new MySqlCommand(monthlySql, connection))
+        await using (var command = new NpgsqlCommand(monthlySql, connection))
         {
             AddFilters(command);
             await using var reader = await command.ExecuteReaderAsync();
@@ -162,7 +162,7 @@ public class AttendanceReportModel : PageModel
         }
     }
 
-    private void AddFilters(MySqlCommand command)
+    private void AddFilters(NpgsqlCommand command)
     {
         var search = Search.Trim();
         command.Parameters.AddWithValue("@search", search);
@@ -174,10 +174,10 @@ public class AttendanceReportModel : PageModel
         command.Parameters.AddWithValue("@toDate", To.HasValue ? To.Value.Date : DBNull.Value);
     }
 
-    private async Task LoadOptionsAsync(MySqlConnection connection)
+    private async Task LoadOptionsAsync(NpgsqlConnection connection)
     {
         const string activitySql = "SELECT activity_id, title FROM church_activities ORDER BY start_datetime DESC;";
-        await using (var command = new MySqlCommand(activitySql, connection))
+        await using (var command = new NpgsqlCommand(activitySql, connection))
         await using (var reader = await command.ExecuteReaderAsync())
         {
             while (await reader.ReadAsync())
@@ -189,7 +189,7 @@ public class AttendanceReportModel : PageModel
         }
 
         const string groupSql = "SELECT group_id, group_name FROM church_groups ORDER BY group_name;";
-        await using (var command = new MySqlCommand(groupSql, connection))
+        await using (var command = new NpgsqlCommand(groupSql, connection))
         await using (var reader = await command.ExecuteReaderAsync())
         {
             while (await reader.ReadAsync())

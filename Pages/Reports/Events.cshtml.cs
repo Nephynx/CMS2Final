@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using MySqlConnector;
+using Npgsql;
 
 namespace ChurchOrganizationSystem.Pages.Reports;
 
@@ -48,19 +48,19 @@ public class EventsModel : PageModel
             return;
         }
 
-        await using var connection = new MySqlConnection(ConnectionString);
+        await using var connection = new NpgsqlConnection(ConnectionString);
         await connection.OpenAsync();
 
         const string totalsSql = """
             SELECT COUNT(*) AS total_events,
-                   SUM(status='Scheduled') AS scheduled_events,
-                   SUM(status='Completed') AS completed_events,
-                   SUM(status='Cancelled') AS cancelled_events
+                   COUNT(*) FILTER (WHERE status='Scheduled') AS scheduled_events,
+                   COUNT(*) FILTER (WHERE status='Completed') AS completed_events,
+                   COUNT(*) FILTER (WHERE status='Cancelled') AS cancelled_events
             FROM church_events
-            WHERE (@fromDate IS NULL OR DATE(start_datetime) >= @fromDate)
-              AND (@toDate IS NULL OR DATE(start_datetime) <= @toDate);
+            WHERE (@fromDate IS NULL OR start_datetime::date >= @fromDate)
+              AND (@toDate IS NULL OR start_datetime::date <= @toDate);
             """;
-        await using (var command = new MySqlCommand(totalsSql, connection))
+        await using (var command = new NpgsqlCommand(totalsSql, connection))
         {
             command.Parameters.AddWithValue("@fromDate", From.HasValue ? From.Value.Date : DBNull.Value);
             command.Parameters.AddWithValue("@toDate", To.HasValue ? To.Value.Date : DBNull.Value);
@@ -76,18 +76,18 @@ public class EventsModel : PageModel
 
         const string rowsSql = """
             SELECT e.event_id, e.title, e.start_datetime, e.status,
-                   SUM(p.attendance_status='Registered') AS registered_count,
-                   SUM(p.attendance_status='Present') AS present_count,
-                   SUM(p.attendance_status='Absent') AS absent_count,
-                   SUM(p.attendance_status='Cancelled') AS cancelled_count
+                   COUNT(*) FILTER (WHERE p.attendance_status='Registered') AS registered_count,
+                   COUNT(*) FILTER (WHERE p.attendance_status='Present') AS present_count,
+                   COUNT(*) FILTER (WHERE p.attendance_status='Absent') AS absent_count,
+                   COUNT(*) FILTER (WHERE p.attendance_status='Cancelled') AS cancelled_count
             FROM church_events e
             LEFT JOIN event_participants p ON p.event_id=e.event_id
-            WHERE (@fromDate IS NULL OR DATE(e.start_datetime) >= @fromDate)
-              AND (@toDate IS NULL OR DATE(e.start_datetime) <= @toDate)
+            WHERE (@fromDate IS NULL OR e.start_datetime::date >= @fromDate)
+              AND (@toDate IS NULL OR e.start_datetime::date <= @toDate)
             GROUP BY e.event_id, e.title, e.start_datetime, e.status
             ORDER BY e.start_datetime DESC;
             """;
-        await using (var command = new MySqlCommand(rowsSql, connection))
+        await using (var command = new NpgsqlCommand(rowsSql, connection))
         {
             command.Parameters.AddWithValue("@fromDate", From.HasValue ? From.Value.Date : DBNull.Value);
             command.Parameters.AddWithValue("@toDate", To.HasValue ? To.Value.Date : DBNull.Value);

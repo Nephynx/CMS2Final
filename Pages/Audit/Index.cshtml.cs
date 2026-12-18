@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using MySqlConnector;
+using Npgsql;
 
 namespace ChurchOrganizationSystem.Pages.Audit;
 
@@ -29,7 +29,7 @@ public class IndexModel : PageModel
     {
         var cs = _configuration.GetConnectionString("DefaultConnection")
             ?? throw new InvalidOperationException("DefaultConnection was not found.");
-        await using var connection = new MySqlConnection(cs);
+        await using var connection = new NpgsqlConnection(cs);
         await connection.OpenAsync();
 
         const string sql = """
@@ -44,7 +44,7 @@ public class IndexModel : PageModel
             ORDER BY a.created_at DESC, a.log_id DESC
             LIMIT 500;
             """;
-        await using var command = new MySqlCommand(sql, connection);
+        await using var command = new NpgsqlCommand(sql, connection);
         command.Parameters.AddWithValue("@search", Search.Trim());
         command.Parameters.AddWithValue("@pattern", $"%{Search.Trim()}%");
         await using var reader = await command.ExecuteReaderAsync();

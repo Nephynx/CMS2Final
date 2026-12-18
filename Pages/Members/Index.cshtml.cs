@@ -1,6 +1,6 @@
 
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using MySqlConnector;
+using Npgsql;
 
 namespace ChurchOrganizationSystem.Pages.Members;
 public class IndexModel : PageModel
@@ -29,7 +29,7 @@ public class IndexModel : PageModel
                     "The database connection string is missing.");
 
             await using var connection =
-                new MySqlConnection(connectionString);
+                new NpgsqlConnection(connectionString);
 
             await connection.OpenAsync();
 
@@ -48,7 +48,7 @@ public class IndexModel : PageModel
                   ORDER BY membership_number, member_id;
                 """;
 
-            await using var command = new MySqlCommand(sql, connection);
+            await using var command = new NpgsqlCommand(sql, connection);
 
             command.Parameters.AddWithValue(
                 "@search",

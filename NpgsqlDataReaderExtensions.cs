@@ -1,5 +1,4 @@
-/*#if false
-/*using Npgsql;
+using Npgsql;
 
 namespace ChurchOrganizationSystem;
 
@@ -26,5 +25,3 @@ public static class NpgsqlDataReaderExtensions
     public static TimeSpan GetTimeSpan(this NpgsqlDataReader reader, string columnName) =>
         reader.GetTimeSpan(reader.GetOrdinal(columnName));
 }
-#endif
-*/

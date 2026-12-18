@@ -7,9 +7,6 @@ D:\NEp\ChurchManagementSystem\bin\Debug\net8.0\ChurchOrganizationSystem.deps.jso
 D:\NEp\ChurchManagementSystem\bin\Debug\net8.0\ChurchOrganizationSystem.runtimeconfig.json
 D:\NEp\ChurchManagementSystem\bin\Debug\net8.0\ChurchOrganizationSystem.dll
 D:\NEp\ChurchManagementSystem\bin\Debug\net8.0\ChurchOrganizationSystem.pdb
-D:\NEp\ChurchManagementSystem\bin\Debug\net8.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
-D:\NEp\ChurchManagementSystem\bin\Debug\net8.0\Microsoft.Extensions.Logging.Abstractions.dll
-D:\NEp\ChurchManagementSystem\bin\Debug\net8.0\MySqlConnector.dll
 D:\NEp\ChurchManagementSystem\obj\Debug\net8.0\ChurchOrganizationSystem.csproj.AssemblyReference.cache
 D:\NEp\ChurchManagementSystem\obj\Debug\net8.0\rpswa.dswa.cache.json
 D:\NEp\ChurchManagementSystem\obj\Debug\net8.0\ChurchOrganizationSystem.GeneratedMSBuildEditorConfig.editorconfig
@@ -37,3 +34,5 @@ D:\NEp\ChurchManagementSystem\obj\Debug\net8.0\ChurchOrganizationSystem.pdb
 D:\NEp\ChurchManagementSystem\obj\Debug\net8.0\ChurchOrganizationSystem.genruntimeconfig.cache
 D:\NEp\ChurchManagementSystem\obj\Debug\net8.0\ref\ChurchOrganizationSystem.dll
 D:\NEp\ChurchManagementSystem\obj\Debug\net8.0\ChurchOrganizationSystem.sourcelink.json
+D:\NEp\ChurchManagementSystem\bin\Debug\net8.0\Npgsql.dll
+D:\NEp\ChurchManagementSystem\bin\Debug\net8.0\System.Diagnostics.DiagnosticSource.dll

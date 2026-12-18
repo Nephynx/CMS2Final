@@ -1,6 +1,6 @@
 
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using MySqlConnector;
+using Npgsql;
 
 namespace ChurchOrganizationSystem.Pages.Public;
 
@@ -41,7 +41,7 @@ public class AnnouncementsModel : PageModel
 
     public async Task OnGetAsync()
     {
-        await using var connection = new MySqlConnection(ConnectionString);
+        await using var connection = new NpgsqlConnection(ConnectionString);
         await connection.OpenAsync();
 
         const string announcementSql = """
@@ -53,7 +53,7 @@ public class AnnouncementsModel : PageModel
             """;
 
         await using (var command =
-            new MySqlCommand(announcementSql, connection))
+            new NpgsqlCommand(announcementSql, connection))
         await using (var reader = await command.ExecuteReaderAsync())
         {
             while (await reader.ReadAsync())
@@ -83,7 +83,7 @@ public class AnnouncementsModel : PageModel
             """;
 
         await using (var command =
-            new MySqlCommand(eventSql, connection))
+            new NpgsqlCommand(eventSql, connection))
         await using (var reader = await command.ExecuteReaderAsync())
         {
             while (await reader.ReadAsync())

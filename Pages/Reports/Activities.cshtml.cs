@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using MySqlConnector;
+using Npgsql;
 
 namespace ChurchOrganizationSystem.Pages.Reports;
 
@@ -50,11 +50,11 @@ public class ActivitiesReportModel : PageModel
             return;
         }
 
-        await using var connection = new MySqlConnection(ConnectionString);
+        await using var connection = new NpgsqlConnection(ConnectionString);
         await connection.OpenAsync();
 
         const string typeSql = "SELECT activity_type_id, type_name FROM activity_types ORDER BY type_name;";
-        await using (var command = new MySqlCommand(typeSql, connection))
+        await using (var command = new NpgsqlCommand(typeSql, connection))
         await using (var reader = await command.ExecuteReaderAsync())
         {
             while (await reader.ReadAsync())
@@ -64,14 +64,14 @@ public class ActivitiesReportModel : PageModel
         const string sql = """
             SELECT a.title, a.activity_number, t.type_name, a.start_datetime,
                    a.organizer, a.status,
-                   SUM(aa.attendance_status = 'Present') AS present_count,
-                   SUM(aa.attendance_status = 'Absent') AS absent_count,
-                   SUM(aa.attendance_status = 'Late') AS late_count
+                   COUNT(*) FILTER (WHERE aa.attendance_status = 'Present') AS present_count,
+                   COUNT(*) FILTER (WHERE aa.attendance_status = 'Absent') AS absent_count,
+                   COUNT(*) FILTER (WHERE aa.attendance_status = 'Late') AS late_count
             FROM church_activities a
             LEFT JOIN activity_types t ON t.activity_type_id = a.activity_type_id
             LEFT JOIN activity_attendance aa ON aa.activity_id = a.activity_id
-            WHERE (@fromDate IS NULL OR DATE(a.start_datetime) >= @fromDate)
-              AND (@toDate IS NULL OR DATE(a.start_datetime) <= @toDate)
+            WHERE (@fromDate IS NULL OR a.start_datetime::date >= @fromDate)
+              AND (@toDate IS NULL OR a.start_datetime::date <= @toDate)
               AND (@activityTypeId IS NULL OR a.activity_type_id = @activityTypeId)
               AND (@status = '' OR a.status = @status)
               AND (@organizer = '' OR COALESCE(a.organizer, '') LIKE @organizerPattern)
@@ -79,7 +79,7 @@ public class ActivitiesReportModel : PageModel
                      a.start_datetime, a.organizer, a.status
             ORDER BY a.start_datetime DESC;
             """;
-        await using var reportCommand = new MySqlCommand(sql, connection);
+        await using var reportCommand = new NpgsqlCommand(sql, connection);
         reportCommand.Parameters.AddWithValue("@fromDate", From.HasValue ? From.Value.Date : DBNull.Value);
         reportCommand.Parameters.AddWithValue("@toDate", To.HasValue ? To.Value.Date : DBNull.Value);
         reportCommand.Parameters.AddWithValue("@activityTypeId", ActivityTypeId.HasValue ? ActivityTypeId.Value : DBNull.Value);
