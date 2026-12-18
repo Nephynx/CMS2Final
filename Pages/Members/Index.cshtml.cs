@@ -80,7 +80,7 @@ public class IndexModel : PageModel
         catch (Exception)
         {
             ErrorMessage =
-                "Could not load members. Check your MySQL server, " +
+                "Could not load members. Check your PostgreSQL/Supabase server, " +
                 "connection settings, and database table.";
         }
     }

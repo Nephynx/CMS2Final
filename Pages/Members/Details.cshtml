@@ -332,7 +332,7 @@
         <div class="text-md-end mt-2 mt-md-0">
             <div class="text-muted small">Total Contributions</div>
             <strong class="fs-4">
-                @Model.TotalContributions.ToString("C2")
+                @ChurchOrganizationSystem.Services.CurrencyFormatter.Format(Model.TotalContributions)
             </strong>
         </div>
     </div>
@@ -367,7 +367,7 @@
                             </td>
                             <td>@contribution.PaymentMethod</td>
                             <td class="text-end">
-                                @contribution.Amount.ToString("C2")
+                                @ChurchOrganizationSystem.Services.CurrencyFormatter.Format(contribution.Amount)
                             </td>
                         </tr>
                     }
@@ -376,7 +376,7 @@
                     <tr>
                         <th colspan="4" class="text-end">Total</th>
                         <th class="text-end">
-                            @Model.TotalContributions.ToString("C2")
+                            @ChurchOrganizationSystem.Services.CurrencyFormatter.Format(Model.TotalContributions)
                         </th>
                     </tr>
                 </tfoot>

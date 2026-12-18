@@ -7,25 +7,12 @@
     var canManageActivities = User.IsInRole("Admin") || User.IsInRole("Activity Coordinator");
 }
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="mb-4">
     <div>
         <h1>Activities</h1>
         <p class="text-muted mb-0">
             Manage church activities and schedules.
         </p>
-    </div>
-
-    <div class="d-flex flex-nowrap justify-content-end gap-2 ms-auto">
-        @if (canManageActivities)
-        {
-            <a asp-page="/Activities/Create" class="btn btn-primary">Create Activity</a>
-            <a asp-page="/ActivityTypes/Index" class="btn btn-outline-primary">Activity Types</a>
-            <a asp-page="/Reports/Activities" class="btn btn-outline-primary">Activity Report</a>
-        }
-        @if (User.IsInRole("Admin") || User.IsInRole("Activity Coordinator") || User.IsInRole("Attendance Officer"))
-        {
-            <a asp-page="/Reports/Attendance" class="btn btn-outline-primary">Attendance Report</a>
-        }
     </div>
 </div>
 

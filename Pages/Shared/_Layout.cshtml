@@ -78,7 +78,6 @@
                        data-sidebar-exact="true"><span class="nav-symbol">▥</span><span>Reports</span></a>
                 }
                 <a class="sidebar-link @(Context.Request.Path.StartsWithSegments("/Public") ? "active" : "")" asp-page="/Public/Announcements" data-sidebar-root="/Public"><span class="nav-symbol">◉</span><span>Public Notices</span></a>
-                <a class="sidebar-link @(Context.Request.Path.StartsWithSegments("/Notifications") ? "active" : "")" asp-page="/Notifications/Index" data-sidebar-root="/Notifications"><span class="nav-symbol">✉</span><span>Notifications</span></a>
 
                 @if (User.IsInRole("Admin"))
                 {

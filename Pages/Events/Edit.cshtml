@@ -52,7 +52,7 @@
 
     <div class="row">
         <div class="col-md-4 mb-3"><label asp-for="Event.Capacity" class="form-label"></label><input asp-for="Event.Capacity" type="number" min="1" class="form-control" /><span asp-validation-for="Event.Capacity" class="text-danger"></span></div>
-        <div class="col-md-4 mb-3"><label asp-for="Event.RegistrationFee" class="form-label">Registration Fee</label><input asp-for="Event.RegistrationFee" type="number" min="0" step="0.01" class="form-control" /><span asp-validation-for="Event.RegistrationFee" class="text-danger"></span></div>
+        <div class="col-md-4 mb-3"><label asp-for="Event.RegistrationFee" class="form-label">Registration Fee (₱)</label><input asp-for="Event.RegistrationFee" type="number" min="0" step="0.01" class="form-control" /><span asp-validation-for="Event.RegistrationFee" class="text-danger"></span></div>
         <div class="col-md-4 mb-3 form-check align-self-end"><input asp-for="Event.RegistrationOpen" class="form-check-input" /><label asp-for="Event.RegistrationOpen" class="form-check-label">Registration Open</label></div>
     </div>
 

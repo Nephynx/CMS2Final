@@ -89,13 +89,16 @@ public class AttendanceReportModel : PageModel
                    OR CONCAT_WS(' ', m.first_name, m.middle_name, m.last_name) LIKE @pattern
                    OR a.title LIKE @pattern)
               AND (@status = '' OR aa.attendance_status = @status)
-              AND (@activityId IS NULL OR a.activity_id = @activityId)
-              AND (@groupId IS NULL OR EXISTS (
+              AND (CAST(@activityId AS integer) IS NULL
+                   OR a.activity_id = CAST(@activityId AS integer))
+              AND (CAST(@groupId AS integer) IS NULL OR EXISTS (
                     SELECT 1 FROM member_groups filter_group
                     WHERE filter_group.member_id = m.member_id
-                      AND filter_group.group_id = @groupId))
-              AND (@fromDate IS NULL OR a.start_datetime::date >= @fromDate)
-              AND (@toDate IS NULL OR a.start_datetime::date <= @toDate)
+                      AND filter_group.group_id = CAST(@groupId AS integer)))
+              AND (CAST(@fromDate AS date) IS NULL
+                   OR a.start_datetime::date >= CAST(@fromDate AS date))
+              AND (CAST(@toDate AS date) IS NULL
+                   OR a.start_datetime::date <= CAST(@toDate AS date))
             GROUP BY a.activity_id, a.title, a.start_datetime, m.member_id,
                      m.membership_number, m.first_name, m.middle_name, m.last_name,
                      aa.attendance_status
@@ -133,13 +136,16 @@ public class AttendanceReportModel : PageModel
                    OR CONCAT_WS(' ', m.first_name, m.middle_name, m.last_name) LIKE @pattern
                    OR a.title LIKE @pattern)
               AND (@status = '' OR aa.attendance_status = @status)
-              AND (@activityId IS NULL OR a.activity_id = @activityId)
-              AND (@groupId IS NULL OR EXISTS (
+              AND (CAST(@activityId AS integer) IS NULL
+                   OR a.activity_id = CAST(@activityId AS integer))
+              AND (CAST(@groupId AS integer) IS NULL OR EXISTS (
                     SELECT 1 FROM member_groups filter_group
                     WHERE filter_group.member_id = m.member_id
-                      AND filter_group.group_id = @groupId))
-              AND (@fromDate IS NULL OR a.start_datetime::date >= @fromDate)
-              AND (@toDate IS NULL OR a.start_datetime::date <= @toDate)
+                      AND filter_group.group_id = CAST(@groupId AS integer)))
+              AND (CAST(@fromDate AS date) IS NULL
+                   OR a.start_datetime::date >= CAST(@fromDate AS date))
+              AND (CAST(@toDate AS date) IS NULL
+                   OR a.start_datetime::date <= CAST(@toDate AS date))
             GROUP BY month_start
             ORDER BY month_start DESC
             LIMIT 12;

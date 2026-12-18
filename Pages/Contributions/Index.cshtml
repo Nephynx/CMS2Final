@@ -86,7 +86,7 @@
             <div class="card shadow-sm">
                 <div class="card-body">
                     <h6 class="text-muted">Total Contribution Amount</h6>
-                    <h3>₱@Model.FilteredTotal.ToString("N2")</h3>
+                    <h3>@ChurchOrganizationSystem.Services.CurrencyFormatter.Format(Model.FilteredTotal)</h3>
                 </div>
             </div>
         </div>
@@ -125,7 +125,7 @@
                                     <td>@item.ReceiptNumber</td>
                                     <td>@item.MemberName</td>
                                     <td>@item.TypeName</td>
-                                    <td>₱@item.Amount.ToString("N2")</td>
+                                    <td>@ChurchOrganizationSystem.Services.CurrencyFormatter.Format(item.Amount)</td>
                                     <td>@item.ContributionDate.ToString("MMM dd, yyyy")</td>
                                     <td>@item.PaymentMethod</td>
                                     <td>

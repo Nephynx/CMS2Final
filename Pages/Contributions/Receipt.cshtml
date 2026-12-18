@@ -33,7 +33,7 @@
             }
         </dl>
         <div class="border-top border-bottom py-3 my-4 d-flex justify-content-between align-items-center">
-            <strong>Amount Received</strong><strong class="fs-4">@Model.Receipt.Amount.ToString("C2")</strong>
+            <strong>Amount Received</strong><strong class="fs-4">@ChurchOrganizationSystem.Services.CurrencyFormatter.Format(Model.Receipt.Amount)</strong>
         </div>
         <div class="mt-5 pt-4 d-flex justify-content-between">
             <div>Received by: <strong>@(Model.Receipt.ReceivedBy ?? "________________")</strong></div>

@@ -70,9 +70,12 @@ public class ActivitiesReportModel : PageModel
             FROM church_activities a
             LEFT JOIN activity_types t ON t.activity_type_id = a.activity_type_id
             LEFT JOIN activity_attendance aa ON aa.activity_id = a.activity_id
-            WHERE (@fromDate IS NULL OR a.start_datetime::date >= @fromDate)
-              AND (@toDate IS NULL OR a.start_datetime::date <= @toDate)
-              AND (@activityTypeId IS NULL OR a.activity_type_id = @activityTypeId)
+            WHERE (CAST(@fromDate AS date) IS NULL
+                     OR a.start_datetime::date >= CAST(@fromDate AS date))
+              AND (CAST(@toDate AS date) IS NULL
+                     OR a.start_datetime::date <= CAST(@toDate AS date))
+              AND (CAST(@activityTypeId AS integer) IS NULL
+                     OR a.activity_type_id = CAST(@activityTypeId AS integer))
               AND (@status = '' OR a.status = @status)
               AND (@organizer = '' OR COALESCE(a.organizer, '') LIKE @organizerPattern)
             GROUP BY a.activity_id, a.title, a.activity_number, t.type_name,

@@ -36,7 +36,7 @@
     <div class="col-6 col-lg-2"><div class="card h-100"><div class="card-body"><small class="text-muted">Active Members</small><h3>@Model.ActiveMembers</h3></div></div></div>
     <div class="col-6 col-lg-2"><div class="card h-100"><div class="card-body"><small class="text-muted">Activities This Month</small><h3>@Model.ActivitiesThisMonth</h3></div></div></div>
     <div class="col-6 col-lg-2"><div class="card h-100"><div class="card-body"><small class="text-muted">Attendance Rate</small><h3>@Model.AttendanceRate.ToString("0.0")%</h3></div></div></div>
-    <div class="col-6 col-lg-2"><div class="card h-100"><div class="card-body"><small class="text-muted">Total Contributions</small><h3>@Model.TotalContributions.ToString("C0")</h3></div></div></div>
+    <div class="col-6 col-lg-2"><div class="card h-100"><div class="card-body"><small class="text-muted">Total Contributions</small><h3>@ChurchOrganizationSystem.Services.CurrencyFormatter.Format(Model.TotalContributions, 0)</h3></div></div></div>
     <div class="col-6 col-lg-2"><div class="card h-100"><div class="card-body"><small class="text-muted">Events This Month</small><h3>@Model.EventsThisMonth</h3></div></div></div>
     <div class="col-6 col-lg-2"><div class="card h-100"><div class="card-body"><small class="text-muted">Event Participants This Month</small><h3>@Model.EventParticipantsThisMonth</h3></div></div></div>
 </div>
@@ -229,7 +229,7 @@
         <tbody>
         @foreach (var item in Model.ContributionMethodSummaries)
         {
-            <tr><td>@item.PaymentMethod</td><td>@item.TransactionCount</td><td class="text-end">@item.TotalAmount.ToString("C2")</td></tr>
+            <tr><td>@item.PaymentMethod</td><td>@item.TransactionCount</td><td class="text-end">@ChurchOrganizationSystem.Services.CurrencyFormatter.Format(item.TotalAmount)</td></tr>
         }
         @if (Model.ContributionMethodSummaries.Count == 0)
         {
@@ -246,7 +246,7 @@
         <tbody>
         @foreach (var item in Model.MonthlyContributionSummaries)
         {
-            <tr><td>@item.Month.ToString("MMMM yyyy")</td><td>@item.TransactionCount</td><td class="text-end">@item.TotalAmount.ToString("C2")</td></tr>
+            <tr><td>@item.Month.ToString("MMMM yyyy")</td><td>@item.TransactionCount</td><td class="text-end">@ChurchOrganizationSystem.Services.CurrencyFormatter.Format(item.TotalAmount)</td></tr>
         }
         @if (Model.MonthlyContributionSummaries.Count == 0)
         {
@@ -266,7 +266,7 @@
             <div class="card-body">
                 <p class="text-muted mb-1">Total Contributions Collected</p>
                 <h2 class="text-success">
-                    ₱@Model.TotalContributions.ToString("N2")
+                    @ChurchOrganizationSystem.Services.CurrencyFormatter.Format(Model.TotalContributions)
                 </h2>
             </div>
         </div>
@@ -315,7 +315,7 @@
                         <td>@item.TypeName</td>
                         <td>@item.TransactionCount</td>
                         <td class="text-end">
-                            ₱@item.TotalAmount.ToString("N2")
+                            @ChurchOrganizationSystem.Services.CurrencyFormatter.Format(item.TotalAmount)
                         </td>
                     </tr>
                 }
@@ -325,7 +325,7 @@
             <tr>
                 <th colspan="2" class="text-end">Grand Total</th>
                 <th class="text-end">
-                    ₱@Model.TotalContributions.ToString("N2")
+                    @ChurchOrganizationSystem.Services.CurrencyFormatter.Format(Model.TotalContributions)
                 </th>
             </tr>
         </tfoot>
@@ -347,7 +347,7 @@
         <tbody>
         @foreach (var item in Model.ContributionByMemberSummaries)
         {
-            <tr><td>@item.MembershipNumber</td><td>@item.MemberName</td><td>@item.TransactionCount</td><td class="text-end">@item.TotalAmount.ToString("C2")</td></tr>
+            <tr><td>@item.MembershipNumber</td><td>@item.MemberName</td><td>@item.TransactionCount</td><td class="text-end">@ChurchOrganizationSystem.Services.CurrencyFormatter.Format(item.TotalAmount)</td></tr>
         }
         @if (!string.IsNullOrWhiteSpace(Model.ContributionMemberSearch) && Model.ContributionByMemberSummaries.Count == 0)
         {
@@ -395,7 +395,7 @@
                         </td>
                         <td>@item.TransactionCount</td>
                         <td class="text-end">
-                            ₱@item.TotalAmount.ToString("N2")
+                            @ChurchOrganizationSystem.Services.CurrencyFormatter.Format(item.TotalAmount)
                         </td>
                     </tr>
                 }

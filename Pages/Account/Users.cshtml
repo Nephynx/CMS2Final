@@ -110,7 +110,8 @@
             <div class="modal-content">
                 <form method="post"
                       asp-page-handler="Edit"
-                      asp-route-id="@item.UserId">
+                      asp-route-id="@item.UserId"
+                      data-full-navigation>
                     <div class="modal-header">
                         <h5 class="modal-title"
                             id="editUserTitle@(item.UserId)">Edit Account</h5>

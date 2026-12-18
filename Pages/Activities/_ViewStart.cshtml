@@ -3,12 +3,26 @@
     Layout = "/Pages/Shared/_ModuleLayout.cshtml";
     ViewData["ModuleName"] = "Activities";
     ViewData["ModuleDescription"] = "Plan activities, manage participants, and monitor attendance.";
-    ViewData["ModuleTabs"] = new[]
+    var canManageActivities = Context.User.IsInRole("Admin")
+        || Context.User.IsInRole("Activity Coordinator");
+    var canViewAttendance = canManageActivities
+        || Context.User.IsInRole("Attendance Officer");
+    var moduleTabs = new List<ModuleLayoutTab>
     {
-        new ModuleLayoutTab("Activities", "/Activities/Index", "/Activities"),
-        new ModuleLayoutTab("Create Activity", "/Activities/Create", "/Activities/Create"),
-        new ModuleLayoutTab("Activity Types", "/ActivityTypes/Index", "/ActivityTypes"),
-        new ModuleLayoutTab("Activity Report", "/Reports/Activities", "/Reports/Activities"),
-        new ModuleLayoutTab("Attendance Report", "/Reports/Attendance", "/Reports/Attendance")
+        new("Activities", "/Activities/Index", "/Activities")
     };
+
+    if (canManageActivities)
+    {
+        moduleTabs.Add(new("Create Activity", "/Activities/Create", "/Activities/Create"));
+        moduleTabs.Add(new("Activity Types", "/ActivityTypes/Index", "/ActivityTypes"));
+        moduleTabs.Add(new("Activity Report", "/Reports/Activities", "/Reports/Activities"));
+    }
+
+    if (canViewAttendance)
+    {
+        moduleTabs.Add(new("Attendance Report", "/Reports/Attendance", "/Reports/Attendance"));
+    }
+
+    ViewData["ModuleTabs"] = moduleTabs;
 }

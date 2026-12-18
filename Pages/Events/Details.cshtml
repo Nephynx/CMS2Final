@@ -73,7 +73,7 @@
 
                 <div class="col-md-6">
                     <strong>Registration Fee</strong>
-                    <div>@Model.Event.RegistrationFee.ToString("C2")</div>
+                    <div>@ChurchOrganizationSystem.Services.CurrencyFormatter.Format(Model.Event.RegistrationFee)</div>
                 </div>
 
                 <div class="col-md-6">

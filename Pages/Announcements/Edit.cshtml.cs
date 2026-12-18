@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Npgsql;
 using ChurchOrganizationSystem.Pages;
-using ChurchOrganizationSystem.Services;
 
 namespace ChurchOrganizationSystem.Pages.Announcements;
 
@@ -136,11 +135,6 @@ public class EditModel : PageModel
             if (currentStatus is null)
                 return NotFound();
 
-            var shouldNotify = currentStatus != "Published"
-                && Status == "Published"
-                && PublishDate is DateTime publishDate
-                && publishDate <= DateTime.Now;
-
             const string sql = """
                 UPDATE church_announcements
                 SET title = @title,
@@ -168,14 +162,6 @@ public class EditModel : PageModel
             command.Parameters.AddWithValue("@id", id);
             await command.ExecuteNonQueryAsync();
 
-            if (shouldNotify)
-            {
-                await NotificationService.CreateForActiveUsersAsync(
-                    connection,
-                    transaction,
-                    "New church notice",
-                    $"The notice \"{Title}\" has been published. Open Public Notices to read it.");
-            }
         }
 
         await transaction.CommitAsync();

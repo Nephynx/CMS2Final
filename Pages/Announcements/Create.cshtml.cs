@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Npgsql;
 using ChurchOrganizationSystem.Pages;
-using ChurchOrganizationSystem.Services;
 
 namespace ChurchOrganizationSystem.Pages.Announcements;
 
@@ -97,17 +96,6 @@ public class CreateModel : PageModel
                 : DBNull.Value);
 
         await command.ExecuteNonQueryAsync();
-
-        if (announcement.Status == "Published"
-            && announcement.PublishDate is DateTime publishDate
-            && publishDate <= DateTime.Now)
-        {
-            await NotificationService.CreateForActiveUsersAsync(
-                connection,
-                transaction,
-                "New church notice",
-                $"The notice \"{announcement.Title.Trim()}\" has been published. Open Public Notices to read it.");
-        }
 
         await transaction.CommitAsync();
 

@@ -57,8 +57,10 @@ public class EventsModel : PageModel
                    COUNT(*) FILTER (WHERE status='Completed') AS completed_events,
                    COUNT(*) FILTER (WHERE status='Cancelled') AS cancelled_events
             FROM church_events
-            WHERE (@fromDate IS NULL OR start_datetime::date >= @fromDate)
-              AND (@toDate IS NULL OR start_datetime::date <= @toDate);
+            WHERE (CAST(@fromDate AS date) IS NULL
+                     OR start_datetime::date >= CAST(@fromDate AS date))
+              AND (CAST(@toDate AS date) IS NULL
+                     OR start_datetime::date <= CAST(@toDate AS date));
             """;
         await using (var command = new NpgsqlCommand(totalsSql, connection))
         {
@@ -82,8 +84,10 @@ public class EventsModel : PageModel
                    COUNT(*) FILTER (WHERE p.attendance_status='Cancelled') AS cancelled_count
             FROM church_events e
             LEFT JOIN event_participants p ON p.event_id=e.event_id
-            WHERE (@fromDate IS NULL OR e.start_datetime::date >= @fromDate)
-              AND (@toDate IS NULL OR e.start_datetime::date <= @toDate)
+            WHERE (CAST(@fromDate AS date) IS NULL
+                     OR e.start_datetime::date >= CAST(@fromDate AS date))
+              AND (CAST(@toDate AS date) IS NULL
+                     OR e.start_datetime::date <= CAST(@toDate AS date))
             GROUP BY e.event_id, e.title, e.start_datetime, e.status
             ORDER BY e.start_datetime DESC;
             """;
