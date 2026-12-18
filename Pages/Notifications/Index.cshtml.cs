@@ -39,7 +39,7 @@ public class IndexModel : PageModel
         const string unreadSql = """
             SELECT COUNT(*)
             FROM notifications
-            WHERE user_id = @userId AND is_read = 0;
+            WHERE user_id = @userId AND is_read = FALSE;
             """;
         await using (var unreadCommand = new NpgsqlCommand(unreadSql, connection))
         {
@@ -78,7 +78,7 @@ public class IndexModel : PageModel
 
         const string sql = """
             UPDATE notifications
-            SET is_read = 1
+            SET is_read = TRUE
             WHERE notification_id = @id AND user_id = @userId;
             """;
         await using var command = new NpgsqlCommand(sql, connection);
@@ -96,8 +96,8 @@ public class IndexModel : PageModel
 
         const string sql = """
             UPDATE notifications
-            SET is_read = 1
-            WHERE user_id = @userId AND is_read = 0;
+            SET is_read = TRUE
+            WHERE user_id = @userId AND is_read = FALSE;
             """;
         await using var command = new NpgsqlCommand(sql, connection);
         command.Parameters.AddWithValue("@userId", CurrentUserId);

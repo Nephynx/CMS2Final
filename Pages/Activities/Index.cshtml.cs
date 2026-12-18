@@ -57,8 +57,10 @@ public class IndexModel : PageModel
                                                 OR COALESCE(a.description, '') LIKE @pattern
                                                 OR COALESCE(a.location, '') LIKE @pattern)
                                      AND (@status = '' OR a.status = @status)
-                                     AND (@fromDate IS NULL OR a.start_datetime::date >= @fromDate)
-                                     AND (@toDate IS NULL OR a.start_datetime::date <= @toDate)
+                                     AND (CAST(@fromDate AS date) IS NULL
+                                          OR a.start_datetime::date >= CAST(@fromDate AS date))
+                                     AND (CAST(@toDate AS date) IS NULL
+                                          OR a.start_datetime::date <= CAST(@toDate AS date))
                                  ORDER BY a.start_datetime DESC;
             """;
 

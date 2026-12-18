@@ -36,7 +36,7 @@ public class IndexModel : PageModel
             SELECT announcement_id, title, content, author,
                    status, publish_date, created_at
             FROM church_announcements
-            WHERE (@search IS NULL
+            WHERE (CAST(@search AS text) IS NULL
                    OR title LIKE @pattern
                    OR content LIKE @pattern
                    OR author LIKE @pattern)

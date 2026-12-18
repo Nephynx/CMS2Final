@@ -99,8 +99,10 @@ public class IndexModel : PageModel
                     OR CONCAT(m.first_name, ' ', m.last_name) LIKE @keyword)
                 AND (@type IS NULL OR c.contribution_type_id = @type)
                 AND (@paymentMethod = '' OR c.payment_method = @paymentMethod)
-                AND (@startDate IS NULL OR c.contribution_date >= @startDate)
-                AND (@endDate IS NULL OR c.contribution_date < @endDate + INTERVAL '1 day')";
+                AND (CAST(@startDate AS timestamp) IS NULL
+                    OR c.contribution_date >= CAST(@startDate AS timestamp))
+                AND (CAST(@endDate AS timestamp) IS NULL
+                    OR c.contribution_date < CAST(@endDate AS timestamp) + INTERVAL '1 day')";
 
         await using (var countCommand = new NpgsqlCommand(countSql, connection))
         {
@@ -122,8 +124,10 @@ public class IndexModel : PageModel
                     OR CONCAT(m.first_name, ' ', m.last_name) LIKE @keyword)
                 AND (@type IS NULL OR c.contribution_type_id = @type)
                 AND (@paymentMethod = '' OR c.payment_method = @paymentMethod)
-                AND (@startDate IS NULL OR c.contribution_date >= @startDate)
-                AND (@endDate IS NULL OR c.contribution_date < @endDate + INTERVAL '1 day')";
+                AND (CAST(@startDate AS timestamp) IS NULL
+                    OR c.contribution_date >= CAST(@startDate AS timestamp))
+                AND (CAST(@endDate AS timestamp) IS NULL
+                    OR c.contribution_date < CAST(@endDate AS timestamp) + INTERVAL '1 day')";
 
         await using (var totalCommand = new NpgsqlCommand(totalSql, connection))
         {
@@ -158,8 +162,10 @@ public class IndexModel : PageModel
                     OR CONCAT(m.first_name, ' ', m.last_name) LIKE @keyword)
                 AND (@type IS NULL OR c.contribution_type_id = @type)
                 AND (@paymentMethod = '' OR c.payment_method = @paymentMethod)
-                AND (@startDate IS NULL OR c.contribution_date >= @startDate)
-                AND (@endDate IS NULL OR c.contribution_date < @endDate + INTERVAL '1 day')
+                AND (CAST(@startDate AS timestamp) IS NULL
+                    OR c.contribution_date >= CAST(@startDate AS timestamp))
+                AND (CAST(@endDate AS timestamp) IS NULL
+                    OR c.contribution_date < CAST(@endDate AS timestamp) + INTERVAL '1 day')
             ORDER BY c.contribution_date DESC
             LIMIT @pageSize OFFSET @offset";
 
@@ -234,8 +240,10 @@ public class IndexModel : PageModel
                     OR CONCAT(m.first_name, ' ', m.last_name) LIKE @keyword)
                 AND (@type IS NULL OR c.contribution_type_id = @type)
                 AND (@paymentMethod = '' OR c.payment_method = @paymentMethod)
-                AND (@startDate IS NULL OR c.contribution_date >= @startDate)
-                AND (@endDate IS NULL OR c.contribution_date < @endDate + INTERVAL '1 day')
+                AND (CAST(@startDate AS timestamp) IS NULL
+                    OR c.contribution_date >= CAST(@startDate AS timestamp))
+                AND (CAST(@endDate AS timestamp) IS NULL
+                    OR c.contribution_date < CAST(@endDate AS timestamp) + INTERVAL '1 day')
             ORDER BY c.contribution_date DESC";
 
         await using var command = new NpgsqlCommand(sql, connection);
