@@ -97,7 +97,8 @@ public class IndexModel : PageModel
                     OR m.first_name LIKE @keyword
                     OR m.last_name LIKE @keyword
                     OR CONCAT(m.first_name, ' ', m.last_name) LIKE @keyword)
-                AND (@type IS NULL OR c.contribution_type_id = @type)
+                AND (CAST(@type AS integer) IS NULL
+                    OR c.contribution_type_id = CAST(@type AS integer))
                 AND (@paymentMethod = '' OR c.payment_method = @paymentMethod)
                 AND (CAST(@startDate AS timestamp) IS NULL
                     OR c.contribution_date >= CAST(@startDate AS timestamp))
@@ -122,7 +123,8 @@ public class IndexModel : PageModel
                     OR m.first_name LIKE @keyword
                     OR m.last_name LIKE @keyword
                     OR CONCAT(m.first_name, ' ', m.last_name) LIKE @keyword)
-                AND (@type IS NULL OR c.contribution_type_id = @type)
+                AND (CAST(@type AS integer) IS NULL
+                    OR c.contribution_type_id = CAST(@type AS integer))
                 AND (@paymentMethod = '' OR c.payment_method = @paymentMethod)
                 AND (CAST(@startDate AS timestamp) IS NULL
                     OR c.contribution_date >= CAST(@startDate AS timestamp))
@@ -160,7 +162,8 @@ public class IndexModel : PageModel
                     OR m.first_name LIKE @keyword
                     OR m.last_name LIKE @keyword
                     OR CONCAT(m.first_name, ' ', m.last_name) LIKE @keyword)
-                AND (@type IS NULL OR c.contribution_type_id = @type)
+                AND (CAST(@type AS integer) IS NULL
+                    OR c.contribution_type_id = CAST(@type AS integer))
                 AND (@paymentMethod = '' OR c.payment_method = @paymentMethod)
                 AND (CAST(@startDate AS timestamp) IS NULL
                     OR c.contribution_date >= CAST(@startDate AS timestamp))
@@ -238,7 +241,8 @@ public class IndexModel : PageModel
                     OR m.first_name LIKE @keyword
                     OR m.last_name LIKE @keyword
                     OR CONCAT(m.first_name, ' ', m.last_name) LIKE @keyword)
-                AND (@type IS NULL OR c.contribution_type_id = @type)
+                AND (CAST(@type AS integer) IS NULL
+                    OR c.contribution_type_id = CAST(@type AS integer))
                 AND (@paymentMethod = '' OR c.payment_method = @paymentMethod)
                 AND (CAST(@startDate AS timestamp) IS NULL
                     OR c.contribution_date >= CAST(@startDate AS timestamp))
