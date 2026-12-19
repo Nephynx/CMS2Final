@@ -151,14 +151,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 renderResponse(result.html, result.url, pushHistory);
             })
             .catch(function () {
-                pageContent.removeAttribute('aria-busy');
-                pageContent.classList.remove('page-content-loading');
-                pageContent.insertAdjacentHTML(
-                    'afterbegin',
-                    '<div class="alert alert-danger app-navigation-error" role="alert">' +
-                    'This page could not be loaded. Please try again.' +
-                    '</div>'
-                );
+                window.location.assign(url);
             });
     };
 
@@ -222,14 +215,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 renderResponse(result.html, result.url, true);
             })
             .catch(function () {
-                pageContent.removeAttribute('aria-busy');
-                pageContent.classList.remove('page-content-loading');
-                pageContent.insertAdjacentHTML(
-                    'afterbegin',
-                    '<div class="alert alert-danger app-navigation-error" role="alert">' +
-                    'The form could not be submitted. Please try again.' +
-                    '</div>'
-                );
+                form.submit();
             });
     });
 

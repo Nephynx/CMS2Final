@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ChurchOrganizationSystem")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5e748e8ff4210cacc6b8e0502860cc2138280c6e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+745b8e4cc45c2b6489a2fbfed9acdde54dc60a8d")]
 [assembly: System.Reflection.AssemblyProductAttribute("ChurchOrganizationSystem")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ChurchOrganizationSystem")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
